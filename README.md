@@ -1,10 +1,23 @@
 # Blackout 1.7.0
 
-Blackout covers one or all displays with a black window. The displays stay connected to Windows, so your desktop layout stays intact. If your monitor supports DDC/CI, Blackout can lower its hardware brightness to the minimum.
+**Darken a monitor without moving your windows.** Blackout runs in the Windows system tray. It covers one or all displays with a black window and keeps them connected to Windows. On monitors with DDC/CI, it can also reduce hardware brightness to the minimum.
 
-The main window uses a dark translucent background on Windows 11 with Desktop Acrylic support. Windows controls transparency. On older versions, Blackout uses a solid dark background. The blackout itself stays opaque. Button feedback and switch motion follow the Windows animation preference when Blackout starts.
+<p align="center">
+  <a href="docs/screenshots/displays.png"><img src="docs/screenshots/displays.png" width="32%" align="top" alt="Displays tab with the second monitor selected and the Dim screen button"></a>
+  <a href="docs/screenshots/mini-peek.png"><img src="docs/screenshots/mini-peek.png" width="32%" align="top" alt="Mini Peek tab showing a large preview in the upper left corner"></a>
+  <a href="docs/screenshots/night-mode.png"><img src="docs/screenshots/night-mode.png" width="32%" align="top" alt="Night Mode tab with a schedule, brightness for each monitor, warmth and white intensity"></a>
+</p>
 
-Below 200% Windows scaling, the app renders small groups of labels, icons and controls at twice their display resolution and scales them down for smoother edges. At 200% or higher, it uses the display's native pixel density.
+## Default shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| `Ctrl + Alt + M` | Darken the selected displays or restore them. |
+| `Ctrl + Alt + P` | Hold to reveal the covered displays in place. |
+| `Ctrl + Alt + Space` | Hold to preview the other desktop in a corner of your screen. |
+| `Ctrl + Alt + N` | Toggle Night Mode. |
+
+Click any shortcut in Blackout to change it.
 
 ## Controls
 
@@ -35,7 +48,7 @@ Open the **Night Mode** tab. Press **Ctrl + Alt + N** or use the switch to toggl
 
 ## Installation
 
-Run [Blackout-Setup.exe](out/Blackout-Setup.exe) on Windows x64. The installer includes .NET 10 and installs Blackout under `%LOCALAPPDATA%\Programs\Blackout` for the current user. Allow about 170 MB of disk space. The installer is unsigned.
+[Build the installer](#build-and-test), then run `out\Blackout-Setup.exe` on Windows x64. The installer includes .NET 10 and installs Blackout under `%LOCALAPPDATA%\Programs\Blackout` for the current user. Allow about 170 MB of disk space. The installer is unsigned.
 
 Enable **Start with Windows** to open Blackout in the system tray at sign-in. Your displays start uncovered. The startup entry is named Blackout under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`. To uninstall, open **Settings → Apps → Installed apps → Blackout**.
 
@@ -50,6 +63,12 @@ Blackout releases its cursor lock while you hold the peek shortcut, when you res
 When **Lower brightness to 0%** is on, a helper process saves each display's brightness and restores it when you leave blackout or the main process exits. If a display loses its connection, Blackout checks for pending recovery at startup and when displays reconnect. It leaves manually changed brightness levels alone during recovery.
 
 Some panels still emit a little light at minimum brightness. If DDC/CI is unavailable, the black window still works. Check the monitor's DDC/CI and HDR settings if brightness does not change. Hardware brightness changes can take a fraction of a second. Exclusive fullscreen games and system screens can appear above the black window.
+
+## Appearance
+
+The main window uses a dark translucent background on Windows 11 with Desktop Acrylic support. Windows controls transparency. On older versions, Blackout uses a solid dark background. The blackout itself stays opaque. Button feedback and switch motion follow the Windows animation preference when Blackout starts.
+
+Below 200% Windows scaling, the app renders small groups of labels, icons and controls at twice their display resolution and scales them down for smoother edges. At 200% or higher, it uses the display's native pixel density.
 
 ## Build and test
 
